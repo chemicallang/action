@@ -10,6 +10,10 @@ inputs:
     description: 'Variant of Chemical to install (e.g., lsp, tcc, or leave empty)'
     required: false
     default: ''
+  debug:
+    description: 'Download debug build with full symbols from chemicallang/chemical-debug'
+    required: false
+    default: 'false'
 runs:
   using: 'composite'
   steps:
@@ -18,6 +22,7 @@ runs:
       env:
         VERSION: ${{ inputs.version }}
         VARIANT: ${{ inputs.variant }}
+        DEBUG: ${{ inputs.debug == 'true' && '1' || '' }}
       run: |
         curl -sSL https://raw.githubusercontent.com/chemicallang/chemical/main/scripts/download.sh | bash
         

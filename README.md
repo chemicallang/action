@@ -28,12 +28,24 @@ jobs:
         run: chemical --version
 ```
 
+### Debug Build
+
+To install a debug build with full symbols (useful for debugging compiler issues):
+
+```yaml
+      - name: Setup Chemical (Debug)
+        uses: chemicallang/install@main
+        with:
+          debug: 'true'
+```
+
 ## Inputs
 
 | Name      | Description                                                                                         | Default  |
 |-----------|-----------------------------------------------------------------------------------------------------|----------|
 | `version` | The version of Chemical to install. Set to `latest` to automatically fetch the most recent release. | `latest` |
 | `variant` | The variant of Chemical to install (e.g., `tcc`).                                                   | (empty)  |
+| `debug`   | Download debug build with full symbols from `chemicallang/chemical-debug`.                          | `false`  |
 
 ## Environment Variables
 This action sets the following environment variables for subsequent steps:
